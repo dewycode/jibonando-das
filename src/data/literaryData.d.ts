@@ -69,6 +69,8 @@ export interface HeroContent {
   featuredPoemSlug: string;
   portraitImage: string;
   portraitAlt: string;
+  backdropImage: string;
+  bookCoverImage: string;
 }
 
 export interface ProjectInfo {

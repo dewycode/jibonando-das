@@ -14,9 +14,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('home');
   const [activePoemSlug, setActivePoemSlug] = useState<string | null>(null);
 
-  const featuredPoem =
-    POEMS.find((p) => p.slug === HERO_CONTENT.featuredPoemSlug) || POEMS[0];
-
   const activePoem = activePoemSlug
     ? POEMS.find((p) => p.slug === activePoemSlug) || null
     : null;
@@ -36,17 +33,16 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#121617] text-[#d8d4cb]">
+    <div className="min-h-screen flex flex-col bg-[#121617] text-[#d8d4cb] relative">
       <SiteHeader activeSection={activeSection} onNavigate={handleNavigate} />
 
       <main className="flex-1">
         {activeSection === 'home' && !activePoem && (
           <>
             <HeroSection
-              featuredPoem={featuredPoem}
-              onExplorePoems={() => handleNavigate('poems')}
-              onReadPoem={handleReadPoem}
-              onOpenAbout={() => handleNavigate('about')}
+              onOpenBiography={() => handleNavigate('biography')}
+              onStartReading={() => handleReadPoem(HERO_CONTENT.featuredPoemSlug)}
+              onNavigateProjectAction={(target) => handleNavigate(target)}
             />
             <HomeCuratedSection
               onReadPoem={handleReadPoem}
@@ -76,7 +72,7 @@ export default function App() {
           <EssaysView onReadPoem={handleReadPoem} />
         )}
 
-        {activeSection === 'about' && (
+        {(activeSection === 'about' || activeSection === 'project') && (
           <AboutProjectView onReadPoem={handleReadPoem} />
         )}
       </main>

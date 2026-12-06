@@ -1,18 +1,20 @@
 export const HERO_CONTENT = {
-  eyebrow: 'কবিতার অনন্তে',
+  eyebrow: 'বাংলা কবিতার নক্ষত্র',
   title: 'জীবনানন্দ দাশ',
   subtitle: 'বাংলা কবিতার একাকী পথিক, চিরন্তন স্বপ্নদ্রষ্টা',
   quoteLines: [
     'আবার আসিব ফিরে ধানসিঁড়িটির তীরে—',
-    'এই বাংলায়, হয়তো মানুষ নয়, হয়তোবা শঙ্খচিল বেশে।',
+    'এই বাংলায়...',
   ],
   quoteAttribution: '— জীবনানন্দ দাশ',
-  ctaLabel: 'তাঁর কবিতা পড়ুন',
+  ctaLabel: 'কবির জীবন জানুন',
   introProse:
     'বাংলার হেমন্ত-কুয়াশা, ধানসিড়ি নদীর তীর আর সময়ের অসীম প্রবাহকে যিনি প্রথম আধুনিক বাংলা কবিতার শরীরে গেঁথে দিয়েছিলেন, তিনি কবি জীবনানন্দ দাশ। রবীন্দ্রোত্তর বাংলা কাব্যধারায় একান্ত নিজস্ব চিত্রকল্প, নির্জনতম অনুভব ও ইতিহাসচেতনার মাধ্যমে তিনি নির্মাণ করেছেন এক অনন্য কাব্যভুবন।',
   featuredPoemSlug: 'abar-asibo-phire',
-  portraitImage: '/src/assets/images/hero_jibanananda_river_1796581094277.jpg',
-  portraitAlt: 'জ্যোৎস্নাস্নাত ধানসিঁড়ি নদী ও কবি জীবনানন্দ দাশের প্রতিকৃতি',
+  portraitImage: '/assets/aistudio/image_6d0ffd83.png',
+  portraitAlt: 'কবি জীবনানন্দ দাশের ঐতিহাসিক প্রতিকৃতি',
+  backdropImage: '/src/assets/images/hero_moonlit_river_scenery_1796584452269.jpg',
+  bookCoverImage: '/src/assets/images/rupashi_bangla_cover_bg_1796584452482.jpg',
 };
 
 export const POEMS = [

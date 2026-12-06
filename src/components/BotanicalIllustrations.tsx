@@ -1,35 +1,43 @@
 import React from 'react';
 
-export function QuillIcon({ className = 'w-6 h-6' }: { className?: string }) {
+export function QuillIcon({ className = 'w-7 h-7' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
       <path
-        d="M26.5 4.5C21 5 15.5 8.5 11.5 14C9.2 17.2 7.8 20.8 7 24.5L5.5 27.5L8.5 26C12.2 25.2 15.8 23.8 19 21.5C24.5 17.5 27 11.5 26.5 4.5Z"
+        d="M29.5 4.5C22.5 5.4 16.4 9.5 12 16C9.4 19.8 7.8 24 7 28.5L5 31.5L8.2 29.8C12.6 28.8 16.8 27 20.6 24.4C27 19.8 30.2 12.8 29.5 4.5Z"
+        fill="currentColor"
+        fillOpacity="0.16"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.35"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M6 27L19 13"
+        d="M5.5 31L21 14"
         stroke="currentColor"
         strokeWidth="1.3"
         strokeLinecap="round"
       />
       <path
-        d="M15 11.5C16.2 12.2 17.8 12.8 19.5 13"
+        d="M17.5 11.8C19 12.6 20.6 13.4 22.4 13.7"
         stroke="currentColor"
-        strokeWidth="1.1"
+        strokeWidth="1.15"
         strokeLinecap="round"
       />
       <path
-        d="M11.5 16C13.2 16.5 15 17.2 16.5 17.8"
+        d="M14 16.5C15.6 17.2 17.4 18 19.2 18.4"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+      />
+      <path
+        d="M11 21.2C12.5 21.8 14.1 22.4 15.8 22.8"
         stroke="currentColor"
         strokeWidth="1.1"
         strokeLinecap="round"
@@ -41,89 +49,98 @@ export function QuillIcon({ className = 'w-6 h-6' }: { className?: string }) {
 export function KashfulArtwork({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 260 200"
+      viewBox="0 0 360 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      {/* Stalks */}
-      <path
-        d="M165 200C160 155 148 110 120 60"
-        stroke="#4f483d"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <path
-        d="M195 200C190 148 182 95 168 38"
-        stroke="#4f483d"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
-      <path
-        d="M225 200C226 152 232 108 244 65"
-        stroke="#4f483d"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        opacity="0.5"
-      />
-      <path
-        d="M140 200C132 168 114 138 92 112"
-        stroke="#5a5346"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-        opacity="0.45"
-      />
+      <defs>
+        <linearGradient id="reedFade" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stopColor="#4f483d" stopOpacity="0" />
+          <stop offset="35%" stopColor="#4f483d" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#3c372f" stopOpacity="0.78" />
+        </linearGradient>
+      </defs>
 
-      {/* Leaves */}
-      <path
-        d="M160 175C130 158 102 152 72 156"
-        stroke="#4f483d"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-        opacity="0.4"
-      />
-      <path
-        d="M188 165C214 146 238 140 258 144"
-        stroke="#4f483d"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-        opacity="0.4"
-      />
-      <path
-        d="M155 145C172 126 196 118 220 120"
-        stroke="#4f483d"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.35"
-      />
+      {/* Main bending stalks */}
+      <g stroke="url(#reedFade)" strokeLinecap="round">
+        <path d="M168 225C152 175 124 132 76 98" strokeWidth="1.35" />
+        <path d="M210 225C194 164 168 106 134 48" strokeWidth="1.5" />
+        <path d="M250 225C242 162 226 102 198 32" strokeWidth="1.55" />
+        <path d="M286 225C282 168 272 114 256 54" strokeWidth="1.4" />
+        <path d="M318 225C316 172 314 126 312 72" strokeWidth="1.35" />
+        <path d="M346 225C348 182 350 144 352 104" strokeWidth="1.2" />
 
-      {/* Plumes / Kashful feathery strokes */}
-      <g stroke="#4a4338" strokeLinecap="round" opacity="0.52">
-        {/* Main center plume */}
-        <path d="M168 38C158 30 146 25 134 26" strokeWidth="1" />
-        <path d="M166 48C153 38 140 34 128 36" strokeWidth="1" />
-        <path d="M165 58C150 48 136 45 124 48" strokeWidth="0.95" />
-        <path d="M164 68C150 60 138 58 126 61" strokeWidth="0.9" />
-        <path d="M169 42C180 32 192 26 202 27" strokeWidth="1" />
-        <path d="M170 52C182 42 196 38 206 40" strokeWidth="0.95" />
-        <path d="M172 62C185 52 198 48 208 51" strokeWidth="0.9" />
-        <path d="M174 72C186 64 198 61 206 64" strokeWidth="0.85" />
+        {/* Secondary blades / grass leaves */}
+        <path d="M190 225C156 196 116 184 68 188" strokeWidth="1.15" />
+        <path d="M225 225C195 186 155 162 112 158" strokeWidth="1.1" />
+        <path d="M268 225C245 178 216 146 184 134" strokeWidth="1.05" />
+        <path d="M298 225C312 184 332 152 356 138" strokeWidth="1.15" />
+        <path d="M240 225C266 192 296 172 332 166" strokeWidth="1.05" />
+      </g>
 
-        {/* Left leaning plume */}
-        <path d="M120 60C108 52 94 50 82 54" strokeWidth="0.95" />
-        <path d="M124 68C110 61 96 60 84 65" strokeWidth="0.9" />
-        <path d="M129 77C115 70 101 70 90 75" strokeWidth="0.85" />
-        <path d="M121 58C124 44 121 32 114 22" strokeWidth="0.95" />
-        <path d="M125 65C132 52 132 40 128 29" strokeWidth="0.9" />
+      {/* Plume 1 (far left drooping) */}
+      <g stroke="#50493e" strokeLinecap="round" opacity="0.48">
+        <path d="M76 98C62 94 48 96 36 104" strokeWidth="0.95" />
+        <path d="M84 103C68 100 52 104 40 112" strokeWidth="0.9" />
+        <path d="M92 109C76 108 60 112 48 121" strokeWidth="0.85" />
+        <path d="M100 116C84 116 70 120 58 128" strokeWidth="0.85" />
+        <path d="M80 99C78 84 82 70 90 58" strokeWidth="0.9" />
+        <path d="M88 105C90 90 96 78 106 67" strokeWidth="0.85" />
+        <path d="M96 112C100 98 108 87 118 78" strokeWidth="0.85" />
+      </g>
 
-        {/* Right plume */}
-        <path d="M244 65C234 55 224 50 212 52" strokeWidth="0.9" />
-        <path d="M241 75C230 66 218 62 208 65" strokeWidth="0.85" />
-        <path d="M238 85C228 77 218 74 209 77" strokeWidth="0.8" />
-        <path d="M245 64C251 52 254 41 252 30" strokeWidth="0.85" />
+      {/* Plume 2 (mid-left tall) */}
+      <g stroke="#464036" strokeLinecap="round" opacity="0.58">
+        <path d="M134 48C118 42 102 42 86 48" strokeWidth="1" />
+        <path d="M140 57C122 50 104 51 88 58" strokeWidth="0.95" />
+        <path d="M146 66C128 60 110 61 94 69" strokeWidth="0.95" />
+        <path d="M152 76C134 70 116 72 102 80" strokeWidth="0.9" />
+        <path d="M158 86C142 81 125 84 112 92" strokeWidth="0.85" />
+        <path d="M136 47C134 31 138 18 144 6" strokeWidth="0.95" />
+        <path d="M142 56C146 40 153 26 164 16" strokeWidth="0.95" />
+        <path d="M148 65C155 50 165 38 176 29" strokeWidth="0.9" />
+        <path d="M154 75C164 62 175 51 186 44" strokeWidth="0.85" />
+        <path d="M160 85C170 73 182 64 194 58" strokeWidth="0.8" />
+      </g>
+
+      {/* Plume 3 (dominant center-right) */}
+      <g stroke="#3d372f" strokeLinecap="round" opacity="0.68">
+        <path d="M198 32C182 22 164 18 146 21" strokeWidth="1.05" />
+        <path d="M204 42C186 32 166 29 148 33" strokeWidth="1" />
+        <path d="M209 53C190 43 170 41 152 46" strokeWidth="1" />
+        <path d="M214 64C194 55 174 54 157 60" strokeWidth="0.95" />
+        <path d="M219 75C200 67 180 67 164 73" strokeWidth="0.9" />
+        <path d="M224 87C206 80 188 80 172 86" strokeWidth="0.85" />
+        <path d="M199 30C202 16 208 6 218 -2" strokeWidth="1" />
+        <path d="M205 40C214 26 224 14 238 6" strokeWidth="1" />
+        <path d="M210 51C222 37 235 27 248 20" strokeWidth="0.95" />
+        <path d="M215 62C228 49 242 40 256 35" strokeWidth="0.9" />
+        <path d="M220 74C234 62 248 54 262 50" strokeWidth="0.85" />
+        <path d="M225 85C238 74 252 67 266 64" strokeWidth="0.8" />
+      </g>
+
+      {/* Plume 4 (right upright) */}
+      <g stroke="#3c362e" strokeLinecap="round" opacity="0.64">
+        <path d="M256 54C244 42 232 35 218 35" strokeWidth="0.95" />
+        <path d="M260 65C246 53 232 47 218 48" strokeWidth="0.9" />
+        <path d="M264 76C250 65 236 60 222 62" strokeWidth="0.9" />
+        <path d="M268 88C254 78 240 73 226 76" strokeWidth="0.85" />
+        <path d="M258 53C265 39 275 28 286 20" strokeWidth="0.95" />
+        <path d="M262 64C272 51 284 41 296 35" strokeWidth="0.9" />
+        <path d="M266 75C277 63 290 54 302 50" strokeWidth="0.85" />
+        <path d="M270 87C281 76 294 68 306 65" strokeWidth="0.8" />
+      </g>
+
+      {/* Plume 5 (far right) */}
+      <g stroke="#443e35" strokeLinecap="round" opacity="0.56">
+        <path d="M312 72C300 60 288 53 274 53" strokeWidth="0.9" />
+        <path d="M313 84C300 72 287 67 274 68" strokeWidth="0.85" />
+        <path d="M314 96C302 85 288 81 275 83" strokeWidth="0.8" />
+        <path d="M313 71C320 57 330 46 342 39" strokeWidth="0.9" />
+        <path d="M314 83C324 70 335 61 348 56" strokeWidth="0.85" />
+        <path d="M315 95C325 83 337 75 350 71" strokeWidth="0.8" />
       </g>
     </svg>
   );
