@@ -1,0 +1,6 @@
+{
+  "name": "জীবনানন্দ দাশ — সাহিত্য সংগ্রহশালা",
+  "description": "রূপসী বাংলার কবি জীবনানন্দ দাশের জীবন, নির্বাচিত কবিতা, কাব্যগ্রন্থ ও সাহিত্য-বিশ্লেষণের একটি অবাণিজ্যিক ডিজিটাল সংগ্রহশালা।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

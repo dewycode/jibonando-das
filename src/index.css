@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-charcoal: #121617;
+    --bg-slate: #1a2022;
+    --accent-gold: #cbb792;
+    --accent-gold-light: #d6c39c;
+    --parchment-bg: #ebe3d1;
+    --parchment-deep: #e2d7c0;
+    --ink-dark: #1c1b18;
+    --text-warm: #d8d4cb;
+    --text-muted: #9e9b93;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #121617;
+    color: #d8d4cb;
+    font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #121617;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-bengali-serif {
+  font-family: 'Noto Serif Bengali', Georgia, serif;
+  letter-spacing: 0;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-bengali-sans {
+  font-family: 'Hind Siliguri', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.font-signature {
+  font-family: 'Alex Brush', 'Cormorant Garamond', cursive, serif;
+}
+
+.font-editorial-latin {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Subtle organic paper grain overlay (SVG data URI, non-intrusive) */
+.paper-grain-dark {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.parchment-surface {
+  background: linear-gradient(145deg, #ede5d4 0%, #ebe3d1 55%, #e2d7c0 100%);
+  position: relative;
+}
+
+.parchment-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.18'/%3E%3C/svg%3E");
+}
