@@ -102,11 +102,24 @@ export function HeroSection({
             referrerPolicy="no-referrer"
             className="w-full h-full lg:h-auto object-contain object-bottom hero-portrait-photo"
           />
+
+          {/* Natural foreground riverside bushes tucking in the cropped lower-left shoulder edge */}
+          <div
+            className="absolute bottom-3 sm:bottom-4 lg:bottom-8 -left-28 sm:-left-32 lg:-left-40 xl:-left-44 w-56 sm:w-68 lg:w-88 xl:w-96 h-44 sm:h-52 lg:h-64 xl:h-68 z-2 pointer-events-none select-none"
+            aria-hidden="true"
+          >
+            <img
+              src={HERO_CONTENT.foregroundBushesImage}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="w-full h-full hero-left-shoulder-bushes"
+            />
+          </div>
         </div>
 
         {/* Layer 6: Photographic foreground riverbank bushes & reeds emerging gently over lower clothing */}
         <div
-          className="absolute right-0 bottom-0 w-72 sm:w-96 lg:w-160 xl:w-184 h-36 sm:h-44 lg:h-56 z-7 pointer-events-none select-none overflow-hidden"
+          className="absolute right-0 bottom-0 w-80 sm:w-104 lg:w-184 xl:w-204 h-44 sm:h-52 lg:h-68 z-7 pointer-events-none select-none overflow-hidden"
           aria-hidden="true"
         >
           <img
