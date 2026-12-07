@@ -70,7 +70,9 @@ export interface HeroContent {
   portraitImage: string;
   portraitAlt: string;
   backdropImage: string;
+  foregroundBushesImage: string;
   bookCoverImage: string;
+  kashfulImage: string;
 }
 
 export interface ProjectInfo {

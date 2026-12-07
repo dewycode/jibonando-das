@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#151716" />
+  <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#c8b48e" stroke-opacity="0.45" stroke-width="1.5" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#d8c6a1"
+    font-family="'Noto Serif Bengali', Georgia, serif"
+    font-size="28"
+    font-weight="600"
+  >জী</text>
+</svg>

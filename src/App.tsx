@@ -33,16 +33,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#121617] text-[#d8d4cb] relative">
+    <div className="min-h-screen flex flex-col bg-charcoal text-fog relative">
       <SiteHeader activeSection={activeSection} onNavigate={handleNavigate} />
 
       <main className="flex-1">
         {activeSection === 'home' && !activePoem && (
           <>
             <HeroSection
-              onOpenBiography={() => handleNavigate('biography')}
               onStartReading={() => handleReadPoem(HERO_CONTENT.featuredPoemSlug)}
-              onNavigateProjectAction={(target) => handleNavigate(target)}
+              onNavigateArchiveSection={(target) => handleNavigate(target)}
             />
             <HomeCuratedSection
               onReadPoem={handleReadPoem}

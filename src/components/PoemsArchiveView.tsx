@@ -37,34 +37,31 @@ export function PoemsArchiveView({ poems, onReadPoem }: PoemsArchiveViewProps) {
   return (
     <section
       aria-label="কবিতা সংগ্রহ"
-      className="bg-[#121617] min-h-[calc(100vh-140px)] py-12 sm:py-16"
+      className="bg-charcoal min-h-screen py-12 sm:py-16"
     >
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
         <div className="max-w-3xl mb-10">
           <div className="flex items-center gap-3 mb-3">
-            <span className="w-8 h-px bg-[#cbb792]/60" aria-hidden="true" />
-            <span className="font-bengali-sans text-xs text-[#cbb792]">
+            <span className="w-8 h-px bg-brass/60" aria-hidden="true" />
+            <span className="font-bengali-sans text-xs text-brass">
               কবিতা সংকলন
             </span>
           </div>
-          <h1 className="font-bengali-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#d6c39c] leading-[1.3] mb-3">
+          <h1 className="font-bengali-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brass-light leading-snug mb-3">
             নির্বাচিত কবিতা ও পাঠাগার
           </h1>
-          <p className="font-bengali-sans text-[15px] sm:text-base text-[#d8d4cb]/80 leading-[1.8]">
-            কবি জীবনানন্দ দাশের কালজয়ী কবিতাসমূহের শুদ্ধ পাঠ। যেকোনো কবিতায় ক্লিক করে মনোযোগী পাঠকক্ষে প্রবেশ করুন।
+          <p className="font-bengali-sans text-nav sm:text-base text-fog/80 leading-relaxed">
+            জীবনানন্দ দাশের সংকলিত কবিতার পাঠ, রচনাকাল ও প্রকাশসূত্র। যেকোনো কবিতায় ক্লিক করে মূল পাঠ ও টীকা পড়ুন।
           </p>
         </div>
 
-        {/* Search & Collection Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 mb-10 border-b border-[#e9e5dc]/10">
-          {/* Search Input */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 mb-10 border-b border-paper/10">
           <div className="relative w-full lg:max-w-sm">
             <label htmlFor="poem-search-input" className="sr-only">
               কবিতা বা কাব্যগ্রন্থ অনুসন্ধান করুন
             </label>
             <Search
-              className="w-4 h-4 text-[#9e9b93] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-ash absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -73,21 +70,20 @@ export function PoemsArchiveView({ poems, onReadPoem }: PoemsArchiveViewProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="কবিতা, পঙ্‌ক্তি বা কাব্যগ্রন্থ খুঁজুন..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-lg bg-[#1a2022] border border-[#e9e5dc]/15 text-sm font-bengali-sans text-[#ebe3d1] placeholder:text-[#9e9b93] focus:outline-none focus:border-[#cbb792]/70 transition-colors"
+              className="w-full pl-10 pr-9 py-2.5 rounded-lg bg-charcoal-card border border-paper/15 text-sm font-bengali-sans text-parchment placeholder:text-ash focus:outline-none focus:border-brass/70 transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="অনুসন্ধান মুছুন"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9e9b93] hover:text-[#ebe3d1] p-1"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ash hover:text-parchment p-1"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          {/* Collection Filter Tabs */}
           <div
             role="group"
             aria-label="কাব্যগ্রন্থ অনুযায়ী বাছাই"
@@ -101,10 +97,10 @@ export function PoemsArchiveView({ poems, onReadPoem }: PoemsArchiveViewProps) {
                   type="button"
                   onClick={() => setSelectedCollection(collection)}
                   aria-pressed={isSelected}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bengali-sans whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cbb792] ${
+                  className={`px-3.5 py-1.5 rounded-lg text-kicker font-bengali-sans whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass ${
                     isSelected
-                      ? 'bg-[#cbb792] text-[#121617] font-semibold'
-                      : 'bg-[#1a2022] text-[#d8d4cb] border border-[#e9e5dc]/12 hover:border-[#cbb792]/40'
+                      ? 'bg-brass text-charcoal font-semibold'
+                      : 'bg-charcoal-card text-fog border border-paper/12 hover:border-brass/40'
                   }`}
                 >
                   {collection}
@@ -114,19 +110,18 @@ export function PoemsArchiveView({ poems, onReadPoem }: PoemsArchiveViewProps) {
           </div>
         </div>
 
-        {/* Poem Grid */}
         {filteredPoems.length === 0 ? (
-          <div className="rounded-[12px] bg-[#181d1f] border border-[#e9e5dc]/12 p-10 text-center max-w-xl mx-auto my-12">
-            <p className="font-bengali-serif text-xl text-[#ebe3d1] mb-2">
+          <div className="rounded-xl bg-charcoal-card border border-paper/12 p-10 text-center max-w-xl mx-auto my-12">
+            <p className="font-bengali-serif text-xl text-parchment mb-2">
               কোনো কবিতা পাওয়া যায়নি
             </p>
-            <p className="font-bengali-sans text-sm text-[#9e9b93] mb-6">
+            <p className="font-bengali-sans text-sm text-ash mb-6">
               অনুসন্ধান শব্দ বা কাব্যগ্রন্থের বাছাই পরিবর্তন করে পুনরায় চেষ্টা করুন।
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="px-5 py-2 rounded-full border border-[#cbb792]/60 text-sm font-bengali-sans text-[#ebe3d1] hover:bg-[#cbb792] hover:text-[#121617] transition-colors"
+              className="px-5 py-2 rounded-full border border-brass/60 text-sm font-bengali-sans text-parchment hover:bg-brass hover:text-charcoal transition-colors"
             >
               সকল কবিতা দেখুন
             </button>
@@ -136,9 +131,8 @@ export function PoemsArchiveView({ poems, onReadPoem }: PoemsArchiveViewProps) {
             {filteredPoems.map((poem) => (
               <article
                 key={poem.slug}
-                className="parchment-surface rounded-[12px] p-6 sm:p-7 text-[#1c1b18] border border-[#d6c39c]/35 shadow-xl overflow-hidden flex flex-col justify-between"
+                className="parchment-surface rounded-xl p-6 sm:p-7 text-ink border border-brass-light/35 shadow-xl overflow-hidden flex flex-col justify-between"
               >
-                {/* Subtle botanical accent on cards without thumbnails */}
                 {!poem.thumbnail && (
                   <KashfulArtwork className="hidden sm:block absolute -right-4 -bottom-4 w-44 h-36 pointer-events-none select-none opacity-45" />
                 )}
@@ -146,7 +140,7 @@ export function PoemsArchiveView({ poems, onReadPoem }: PoemsArchiveViewProps) {
                 <div className="relative z-10 flex flex-col sm:flex-row gap-5 items-start">
                   {poem.thumbnail && (
                     <div className="shrink-0 w-full sm:w-28 md:w-32">
-                      <div className="overflow-hidden rounded-[8px] border border-[#1c1b18]/20 bg-[#d8ceb8] aspect-[4/3] sm:aspect-[3/4]">
+                      <div className="overflow-hidden rounded-lg border border-ink/20 bg-parchment-deep aspect-4/3 sm:aspect-3/4">
                         <img
                           src={poem.thumbnail}
                           alt={poem.thumbnailAlt || poem.title}
@@ -158,29 +152,29 @@ export function PoemsArchiveView({ poems, onReadPoem }: PoemsArchiveViewProps) {
                   )}
 
                   <div className="flex-1 min-w-0">
-                    <p className="font-bengali-sans text-xs text-[#5c5548] mb-1.5">
+                    <p className="font-bengali-sans text-xs text-sepia mb-1.5">
                       {poem.collection} · {poem.publicationYear}
                       {poem.textStatus === 'excerpt-verified'
                         ? ' · নির্বাচিত অংশ'
                         : ''}
                     </p>
-                    <h2 className="font-bengali-serif text-2xl font-bold text-[#1c1b18] leading-[1.35] mb-3">
+                    <h2 className="font-bengali-serif text-2xl font-bold text-ink leading-snug mb-3">
                       {poem.title}
                     </h2>
-                    <p className="font-bengali-serif text-[15px] text-[#2e2b24] leading-[1.85] whitespace-pre-line mb-4">
+                    <p className="font-bengali-serif text-nav text-ink-soft leading-loose whitespace-pre-line mb-4">
                       {poem.excerpt}
                     </p>
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-4 pt-3.5 border-t border-[#1c1b18]/12 flex items-center justify-between gap-4">
-                  <span className="font-bengali-sans text-xs text-[#5c5548] truncate">
+                <div className="relative z-10 mt-4 pt-3.5 border-t border-ink/12 flex items-center justify-between gap-4">
+                  <span className="font-bengali-sans text-xs text-sepia truncate">
                     {poem.publicationDisplay}
                   </span>
                   <button
                     type="button"
                     onClick={() => onReadPoem(poem.slug)}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#222628] text-[#ebe3d1] font-bengali-sans text-xs sm:text-sm hover:bg-[#121617] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b18]"
+                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal-well text-parchment font-bengali-sans text-xs sm:text-sm hover:bg-charcoal transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                   >
                     <span>
                       {poem.textStatus === 'excerpt-verified'
