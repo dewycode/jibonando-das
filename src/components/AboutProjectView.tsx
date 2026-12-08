@@ -13,15 +13,16 @@ interface AboutProjectViewProps {
 export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
   return (
     <section
+      id="about-section"
       aria-label="এই সংগ্রহশালা সম্পর্কে ও তথ্যসূত্র"
-      className="bg-charcoal min-h-screen py-12 sm:py-16"
+      className="bg-charcoal min-h-screen py-14 sm:py-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 space-y-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5 max-w-3xl">
             <div className="flex items-center gap-3 mb-2">
-              <span className="w-8 h-px bg-brass/60" aria-hidden="true" />
-              <span className="font-bengali-sans text-xs text-brass">
+              <span className="w-8 h-px bg-brass/65" aria-hidden="true" />
+              <span className="font-bengali-sans text-xs font-medium text-brass">
                 সংকলন ও সম্পাদনা
               </span>
             </div>
@@ -31,17 +32,17 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
             {PROJECT_INFO.description.map((para, idx) => (
               <p
                 key={idx}
-                className="font-bengali-sans text-nav sm:text-base text-fog/90 leading-loose"
+                className="font-bengali-sans text-nav sm:text-base text-fog/95 leading-bengali-prose"
               >
                 {para}
               </p>
             ))}
 
-            <div className="pt-6 border-t border-paper/10">
+            <div className="pt-6 border-t border-paper/12">
               <h2 className="font-bengali-serif text-xl sm:text-2xl font-semibold text-parchment mb-4">
                 সম্পাদনা ও পাঠ যাচাই নীতি
               </h2>
-              <ul className="space-y-3 font-bengali-sans text-sm sm:text-nav text-fog/85 leading-relaxed">
+              <ul className="space-y-3.5 font-bengali-sans text-sm sm:text-nav text-fog/90 leading-bengali-prose">
                 {PROJECT_INFO.editorialPolicy.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span
@@ -57,7 +58,7 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
 
           <aside className="lg:col-span-5 parchment-surface rounded-xl p-6 sm:p-8 text-ink border border-brass-light/35 shadow-xl">
             <div className="relative z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bengali-sans text-sepia">
+              <div className="inline-flex items-center gap-2 text-xs font-medium font-bengali-sans text-sepia">
                 <BookMarked
                   className="w-4 h-4 text-sepia-accent"
                   aria-hidden="true"
@@ -67,10 +68,10 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
               <h2 className="font-bengali-serif text-2xl font-bold text-ink">
                 {PROJECT_INFO.volunteerSubtitle}
               </h2>
-              <p className="font-bengali-sans text-sm text-ink-soft leading-relaxed">
+              <p className="font-bengali-sans text-sm text-ink-soft leading-bengali-prose">
                 মূল সংস্করণের পাঠ বা তথ্যসূত্র সংশোধনে নিম্নোক্ত ক্ষেত্রে তথ্যগত সংশোধনী গ্রহণ করা হয়:
               </p>
-              <ul className="space-y-2.5 font-bengali-sans text-sm text-ink-soft leading-relaxed">
+              <ul className="space-y-3 font-bengali-sans text-sm text-ink-soft leading-bengali-prose">
                 {PROJECT_INFO.contributionNote.map((note, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <span
@@ -81,7 +82,7 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
                   </li>
                 ))}
               </ul>
-              <p className="pt-3 border-t border-ink/12 font-bengali-serif text-sm text-sepia">
+              <p className="pt-3 border-t border-ink/12 font-bengali-serif text-sm text-sepia leading-bengali-ui">
                 {PROJECT_INFO.volunteerCaption}
               </p>
             </div>
@@ -89,8 +90,8 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
         </div>
 
         <section aria-label="নির্বাচিত পঙ্‌ক্তি">
-          <div className="mb-6 pb-3 border-b border-paper/10">
-            <p className="font-bengali-sans text-xs text-brass mb-1">
+          <div className="mb-6 pb-3 border-b border-paper/12">
+            <p className="font-bengali-sans text-xs font-medium text-brass mb-1.5">
               উদ্ধৃতি সংগ্রহ
             </p>
             <h2 className="font-bengali-serif text-2xl sm:text-3xl font-semibold text-parchment">
@@ -98,13 +99,13 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
             {SELECTED_QUOTES.map((quote) => (
               <blockquote
                 key={quote.id}
-                className="rounded-xl bg-charcoal-card border border-paper/12 p-6 flex flex-col justify-between gap-4"
+                className="editorial-card rounded-xl bg-charcoal-card border border-paper/12 hover:border-brass/40 p-6 flex flex-col justify-between gap-4"
               >
-                <p className="font-bengali-serif text-base sm:text-reader-note text-parchment leading-loose whitespace-pre-line">
+                <p className="font-bengali-serif text-base sm:text-reader-note text-parchment leading-bengali-verse whitespace-pre-line">
                   {quote.lines}
                 </p>
                 <footer className="pt-3 border-t border-paper/10 flex items-center justify-between gap-2 text-xs font-bengali-sans text-ash">
@@ -115,10 +116,13 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
                     <button
                       type="button"
                       onClick={() => onReadPoem(quote.poemSlug!)}
-                      className="inline-flex items-center gap-1 text-brass hover:text-parchment transition-colors shrink-0"
+                      className="group inline-flex items-center gap-1 text-brass hover:text-parchment transition-colors shrink-0 rounded px-1 py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
                     >
                       <span>পড়ুন</span>
-                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      <ArrowRight
+                        className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </button>
                   )}
                 </footer>
@@ -128,8 +132,8 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
         </section>
 
         <section aria-label="তথ্যসূত্র">
-          <div className="mb-6 pb-3 border-b border-paper/10">
-            <p className="font-bengali-sans text-xs text-brass mb-1">
+          <div className="mb-6 pb-3 border-b border-paper/12">
+            <p className="font-bengali-sans text-xs font-medium text-brass mb-1.5">
               গ্রন্থ ও ডিজিটাল আর্কাইভ সূত্র
             </p>
             <h2 className="font-bengali-serif text-2xl sm:text-3xl font-semibold text-parchment">
@@ -137,25 +141,25 @@ export function AboutProjectView({ onReadPoem }: AboutProjectViewProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
             {SOURCES.map((source) => (
               <a
                 key={source.url}
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-5 rounded-xl bg-charcoal-card border border-paper/12 hover:border-brass/50 transition-colors flex items-start justify-between gap-4 group"
+                className="editorial-card p-5 rounded-xl bg-charcoal-card border border-paper/12 hover:border-brass/55 transition-all duration-200 flex items-start justify-between gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
               >
                 <div>
-                  <h3 className="font-bengali-serif text-base font-semibold text-parchment group-hover:text-brass-light transition-colors mb-1">
+                  <h3 className="font-bengali-serif text-base font-semibold text-parchment group-hover:text-brass-light transition-colors mb-1.5 leading-snug">
                     {source.title}
                   </h3>
-                  <p className="font-bengali-sans text-sm text-ash leading-relaxed">
+                  <p className="font-bengali-sans text-sm text-ash leading-bengali-prose">
                     {source.description}
                   </p>
                 </div>
                 <ExternalLink
-                  className="w-4 h-4 text-brass shrink-0 mt-1"
+                  className="w-4 h-4 text-brass shrink-0 mt-1 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </a>

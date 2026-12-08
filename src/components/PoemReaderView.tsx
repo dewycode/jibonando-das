@@ -42,16 +42,19 @@ export function PoemReaderView({
   return (
     <section
       aria-label={`কবিতা পাঠকক্ষ: ${poem.title}`}
-      className="bg-charcoal min-h-screen py-8 sm:py-12"
+      className="bg-charcoal min-h-screen py-10 sm:py-14"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-paper/10">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-paper/12">
           <button
             type="button"
             onClick={onBackToArchive}
-            className="inline-flex items-center gap-2 font-bengali-sans text-sm text-fog hover:text-brass transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brass rounded px-1 py-1"
+            className="group inline-flex items-center gap-2 font-bengali-sans text-sm text-fog hover:text-brass transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brass rounded px-1.5 py-1.5"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft
+              className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1"
+              aria-hidden="true"
+            />
             <span>কবিতা সংগ্রহে ফিরুন</span>
           </button>
 
@@ -65,7 +68,7 @@ export function PoemReaderView({
                 type="button"
                 onClick={decreaseFont}
                 aria-label="অক্ষর ছোট করুন"
-                className="px-2.5 py-1 text-xs font-medium font-bengali-sans text-fog hover:text-parchment hover:bg-paper/10 rounded transition-colors"
+                className="px-2.5 py-1.5 text-xs font-medium font-bengali-sans text-fog hover:text-parchment hover:bg-paper/10 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
               >
                 A-
               </button>
@@ -79,7 +82,7 @@ export function PoemReaderView({
                 type="button"
                 onClick={increaseFont}
                 aria-label="অক্ষর বড় করুন"
-                className="px-2.5 py-1 text-xs font-medium font-bengali-sans text-fog hover:text-parchment hover:bg-paper/10 rounded transition-colors"
+                className="px-2.5 py-1.5 text-xs font-medium font-bengali-sans text-fog hover:text-parchment hover:bg-paper/10 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
               >
                 A+
               </button>
@@ -90,7 +93,7 @@ export function PoemReaderView({
               onClick={() =>
                 setReaderTheme((t) => (t === 'parchment' ? 'dark' : 'parchment'))
               }
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-charcoal-card border border-paper/15 text-xs sm:text-sm font-bengali-sans text-fog hover:border-brass/50 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-charcoal-card border border-paper/15 text-xs sm:text-sm font-bengali-sans text-fog hover:border-brass/55 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
             >
               {isParchment ? (
                 <>
@@ -121,7 +124,7 @@ export function PoemReaderView({
               }`}
             >
               <p
-                className={`font-bengali-sans text-xs sm:text-sm mb-2 ${
+                className={`font-bengali-sans text-xs sm:text-sm mb-2.5 tabular-nums ${
                   isParchment ? 'text-sepia' : 'text-brass'
                 }`}
               >
@@ -149,7 +152,7 @@ export function PoemReaderView({
             <div className="my-8 sm:my-10">
               <div
                 style={{ fontSize: `${fontSize}px` }}
-                className={`w-fit max-w-full mx-auto font-bengali-serif leading-loose whitespace-pre-line break-words ${
+                className={`w-fit max-w-full mx-auto font-bengali-serif leading-bengali-verse whitespace-pre-line break-words ${
                   isParchment ? 'text-ink' : 'text-parchment'
                 }`}
               >
@@ -159,13 +162,13 @@ export function PoemReaderView({
 
             {poem.editorialNote && (
               <div
-                className={`mt-8 p-4 sm:p-5 rounded-lg border text-sm font-bengali-sans leading-relaxed ${
+                className={`mt-8 p-4 sm:p-5 rounded-lg border text-sm font-bengali-sans leading-bengali-prose ${
                   isParchment
-                    ? 'bg-parchment-deep/70 border-ink/15 text-ink-soft'
+                    ? 'bg-parchment-deep/75 border-ink/15 text-ink-soft'
                     : 'bg-charcoal-well border-brass/25 text-fog'
                 }`}
               >
-                <p className="font-semibold mb-1">সম্পাদকীয় টীকা:</p>
+                <p className="font-semibold mb-1.5">সম্পাদকীয় টীকা:</p>
                 <p>{poem.editorialNote}</p>
               </div>
             )}
@@ -176,21 +179,21 @@ export function PoemReaderView({
               }`}
             >
               <h2
-                className={`font-bengali-sans text-xs font-semibold uppercase tracking-wide mb-2 ${
+                className={`font-bengali-sans text-xs font-semibold tracking-wide mb-2.5 ${
                   isParchment ? 'text-sepia' : 'text-brass'
                 }`}
               >
                 সংক্ষিপ্ত মূলভাব ও পাঠ-প্রসঙ্গ
               </h2>
               <p
-                className={`font-bengali-sans text-sm sm:text-nav leading-loose mb-4 ${
-                  isParchment ? 'text-ink-soft' : 'text-fog/90'
+                className={`font-bengali-sans text-sm sm:text-nav leading-bengali-prose mb-5 ${
+                  isParchment ? 'text-ink-soft' : 'text-fog/95'
                 }`}
               >
                 {poem.introduction}
               </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bengali-sans">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bengali-sans tabular-nums">
                 <span className={isParchment ? 'text-sepia' : 'text-ash'}>
                   পাঠসূত্র: {poem.sourceEdition}
                 </span>
@@ -198,10 +201,10 @@ export function PoemReaderView({
                   href={poem.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 underline underline-offset-4 ${
+                  className={`inline-flex items-center gap-1.5 underline underline-offset-4 rounded px-1 py-0.5 focus:outline-none focus-visible:ring-2 ${
                     isParchment
-                      ? 'text-ink-soft hover:text-ink'
-                      : 'text-brass hover:text-parchment'
+                      ? 'text-ink-soft hover:text-ink focus-visible:ring-ink'
+                      : 'text-brass hover:text-parchment focus-visible:ring-brass'
                   }`}
                 >
                   <span>উৎস যাচাই করুন</span>
@@ -221,10 +224,13 @@ export function PoemReaderView({
               <button
                 type="button"
                 onClick={() => onSelectPoem(prev.slug)}
-                className="w-full text-left p-4 rounded-xl bg-charcoal-card border border-paper/12 hover:border-brass/45 transition-colors group"
+                className="w-full text-left p-5 rounded-xl bg-charcoal-card border border-paper/12 hover:border-brass/50 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
               >
-                <span className="inline-flex items-center gap-1.5 font-bengali-sans text-xs text-ash mb-1">
-                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-bengali-sans text-xs text-ash mb-1.5">
+                  <ArrowLeft
+                    className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
                   <span>পূর্ববর্তী কবিতা</span>
                 </span>
                 <p className="font-bengali-serif text-lg font-semibold text-parchment group-hover:text-brass-light transition-colors">
@@ -239,11 +245,14 @@ export function PoemReaderView({
               <button
                 type="button"
                 onClick={() => onSelectPoem(next.slug)}
-                className="w-full text-left sm:text-right p-4 rounded-xl bg-charcoal-card border border-paper/12 hover:border-brass/45 transition-colors group"
+                className="w-full text-left sm:text-right p-5 rounded-xl bg-charcoal-card border border-paper/12 hover:border-brass/50 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
               >
-                <span className="inline-flex items-center justify-end gap-1.5 font-bengali-sans text-xs text-ash mb-1">
+                <span className="inline-flex items-center justify-end gap-1.5 font-bengali-sans text-xs text-ash mb-1.5">
                   <span>পরবর্তী কবিতা</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </span>
                 <p className="font-bengali-serif text-lg font-semibold text-parchment group-hover:text-brass-light transition-colors">
                   {next.title}
