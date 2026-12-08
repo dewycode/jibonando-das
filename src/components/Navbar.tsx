@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { BookMarked, Menu, X } from 'lucide-react';
+import React from 'react';
+import { BookMarked } from 'lucide-react';
 import {
   buildPath,
   NAV_ITEMS,
@@ -23,14 +23,7 @@ function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>): boolean {
 }
 
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   const isHome = activeSection === 'home';
-
-  const handleNav = (section: NavSection) => {
-    onNavigate(section);
-    setMobileMenuOpen(false);
-  };
 
   const handleLinkClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -40,7 +33,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
       return;
     }
     event.preventDefault();
-    handleNav(section);
+    onNavigate(section);
   };
 
   return (
@@ -95,56 +88,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             <BookMarked className="site-navbar__cta-icon" aria-hidden="true" />
             <span>সহযোগিতা ও ভুল সংশোধন</span>
           </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="site-navbar__toggle"
-            aria-label={mobileMenuOpen ? 'মেনু বন্ধ করুন' : 'নেভিগেশন মেনু খুলুন'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? (
-              <X className="site-navbar__toggle-icon" aria-hidden="true" />
-            ) : (
-              <Menu className="site-navbar__toggle-icon" aria-hidden="true" />
-            )}
-          </button>
         </div>
       </div>
-
-      {mobileMenuOpen && (
-        <nav aria-label="মোবাইল নেভিগেশন" className="site-navbar__drawer">
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              item.id === 'about'
-                ? activeSection === 'about' || activeSection === 'project'
-                : activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.path}
-                onClick={(event) => handleLinkClick(event, item.id)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`site-navbar__drawer-link ${
-                  isActive ? 'is-active' : ''
-                }`}
-              >
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-          <div className="site-navbar__drawer-footer">
-            <a
-              href={buildPath('about')}
-              onClick={(event) => handleLinkClick(event, 'about')}
-              className="site-navbar__drawer-cta"
-            >
-              <BookMarked className="site-navbar__cta-icon" aria-hidden="true" />
-              <span>সহযোগিতা ও ভুল সংশোধন</span>
-            </a>
-          </div>
-        </nav>
-      )}
     </header>
   );
 }
