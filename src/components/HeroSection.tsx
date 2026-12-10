@@ -25,7 +25,7 @@ export function HeroSection({
       className="relative overflow-hidden bg-charcoal-stage paper-grain-dark"
     >
       {/* Continuous atmospheric hero scene: sky, moon, river, right-bank tree, integrated portrait, foreground bushes */}
-      <div className="relative pt-24 sm:pt-28 lg:pt-28 pb-4 sm:pb-6 lg:pb-12">
+      <div className="relative pt-32 md:pt-28 lg:pt-28 pb-4 sm:pb-6 lg:pb-12">
         {/* Layer 1–3: Rebuilt full-bleed moonlit river & right-bank tree scenery, mist, and contrast vignettes */}
         <div
           className="absolute inset-0 pointer-events-none select-none z-1 overflow-hidden"
@@ -47,13 +47,6 @@ export function HeroSection({
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-start lg:min-h-104 xl:min-h-112">
             <div className="lg:col-span-6 max-w-xl lg:pb-12">
-              <div className="flex items-center gap-3.5 mb-3">
-                <span className="w-10 h-px bg-brass/65" aria-hidden="true" />
-                <span className="font-bengali-sans text-xs sm:text-sm text-brass tabular-nums">
-                  {HERO_CONTENT.eyebrow}
-                </span>
-                <span className="w-10 h-px bg-brass/65" aria-hidden="true" />
-              </div>
 
               <h1 className="font-bengali-serif text-5xl sm:text-6xl lg:text-hero font-bold leading-tight mb-3 bg-gradient-to-r from-brass-glow via-brass-light to-brass-dark bg-clip-text text-transparent drop-shadow-md">
                 {HERO_CONTENT.title}

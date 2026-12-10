@@ -5,7 +5,6 @@ import {
   NAV_ITEMS,
   type NavSection,
 } from '../utils/navigation';
-import { QuillIcon } from './BotanicalIllustrations';
 
 interface NavbarProps {
   activeSection: NavSection;
@@ -49,11 +48,14 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           className="site-navbar__brand"
           aria-label="জীবনানন্দ দাশ — হোম"
         >
-          <QuillIcon className="site-navbar__brand-icon" />
-          <span className="site-navbar__brand-text">
-            <span className="site-navbar__brand-title">জীবনানন্দ দাশ</span>
-            <span className="site-navbar__brand-subtitle">কবিরে নিবেদন</span>
-          </span>
+          <img
+            src="/branding/jibanananda-primary-logo.png"
+            alt="জীবনানন্দ দাশ"
+            width={1024}
+            height={1024}
+            decoding="async"
+            className="site-navbar__brand-logo"
+          />
         </a>
 
         <nav aria-label="প্রধান নেভিগেশন" className="site-navbar__nav">
